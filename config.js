@@ -23,7 +23,7 @@ window.WEDDING = {
   dateLabel: "रविवार, २७ डिसेंबर २०२६",
   muhurta: "[दुपारी १२:२० वाजता]",
   dateShort: "२७ . १२ . २०२६",
-  tithi: "मार्गशीर्ष शुक्ल ८, शके १९४८",
+  tithi: "मार्गशीर्ष कृ. ४ ॥ शके १९४८",
 
   // ---- कार्यक्रम पत्रिका (add / remove events freely) ----
   events: [
@@ -31,7 +31,7 @@ window.WEDDING = {
       tag: "साखरपुडा",
       art: "rings", // illustration from art.js: rings | haldi | wedding
       title: "साखरपुडा समारंभ",
-      text: "दोन कुटुंबांच्या नात्याची गोड सुरुवात. स्थळ: आईसाहेब A/C बँक्वेट हॉल, गेट नं. ५",
+      text: "दोन कुटुंबांच्या नात्याची गोड सुरुवात. स्थळ: आई लक्ष्मी A/C बँक्वेट हॉल, गेट नं. ५",
       time: "शनिवार, २६ डिसेंबर २०२६ • सकाळी ११:०० वाजता",
     },
     {
@@ -45,7 +45,7 @@ window.WEDDING = {
       tag: "शुभमंगल",
       image: "images/wedding-hands.webp", // a photo instead of a drawn illustration
       title: "शुभविवाह सोहळा",
-      text: "मार्गशीर्ष शुक्ल ८, शके १९४८ — मंगलाष्टकांच्या साक्षीने नव्या आयुष्याची सुरुवात.",
+      text: "विवाह मुहूर्त — मिती मार्गशीर्ष कृ. ४ ॥ शके १९४८, रविवार, दि. २७/१२/२०२६ रोजी स्टॅ. टा. दुपारी १२:२० मिनिटांनी या शुभ मुहूर्तावर करण्याचे योजिले आहे.",
       time: "रविवार, २७ डिसेंबर २०२६ • दुपारी १२:२० वाजता",
     },
   ],
@@ -74,12 +74,12 @@ window.WEDDING = {
     dateLabel: "Sunday, 27 December 2026",
     muhurta: "12:20 PM",
     dateShort: "27 . 12 . 2026",
-    tithi: "Margashirsha Shukla 8, Shaka 1948",
+    tithi: "Margashirsha Krishna 4, Shaka 1948",
     events: [
       {
         tag: "Engagement",
         title: "Engagement Ceremony",
-        text: "A sweet beginning to the bond between two families. Venue: Aaisaheb A/C Banquet Hall, Gate No. 5",
+        text: "A sweet beginning to the bond between two families. Venue: Aai Laxmi A/C Banquet Hall, Gate No. 5",
         time: "Saturday, 26 December 2026 • 11:00 AM",
       },
       {
@@ -91,7 +91,7 @@ window.WEDDING = {
       {
         tag: "Wedding",
         title: "Wedding Ceremony",
-        text: "Margashirsha Shukla 8, Shaka 1948 — a new life begins, blessed by the sacred Mangalashtak.",
+        text: "Wedding muhurta — Margashirsha Krishna 4, Shaka 1948, Sunday, 27/12/2026, at 12:20 PM (IST), the auspicious moment chosen for the wedding.",
         time: "Sunday, 27 December 2026 • 12:20 PM",
       },
     ],
