@@ -205,6 +205,9 @@
   });
   $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => track("switch_language", { to: lang })));
 
+  // RSVP switched off in config.js → remove the button and the page completely
+  if (!W.showRsvp) $$(".rsvp-cta-wrap, #rsvp").forEach((el) => el.remove());
+
   // ---------- RSVP page: shown when the address ends in #rsvp ----------
   const rsvpPage = document.getElementById("rsvp");
   if (rsvpPage) {

@@ -112,6 +112,7 @@ window.WEDDING = {
 
   // ---- RSVP form → Firebase Firestore (collection "rsvps") ----
   // Answers appear in Firebase: Build → Firestore Database → rsvps. Leave projectId empty to hide the form.
+  showRsvp: false, // true = show the "उपस्थिती कळवा" button and the RSVP page
   firestoreProjectId: "abhishekwedding-16b8f",
   firebaseApiKey: "AIzaSyBftvk4095yNJJovtYZQlaAPiJriXO58TQ", // web API key from Firebase (safe to be public; security comes from firestore.rules)
 };
