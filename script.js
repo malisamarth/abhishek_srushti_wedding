@@ -247,7 +247,8 @@
       sendBtn.disabled = true;
       say("sending");
       const url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(W.firestoreProjectId) +
-        "/databases/(default)/documents/rsvps";
+        "/databases/(default)/documents/rsvps" +
+        (W.firebaseApiKey ? "?key=" + encodeURIComponent(W.firebaseApiKey) : "");
       const body = {
         fields: {
           name: { stringValue: name.slice(0, 80) },
