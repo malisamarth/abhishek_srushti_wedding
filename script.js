@@ -205,41 +205,55 @@
   // Reveal on scroll
   $$(".reveal").forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add("in")));
 
-  // Open invitation + music
+  // ---------- Background music (always on) ----------
+  // We try to play straight away. Phones and most browsers block sound until the visitor's
+  // first tap/click/key press, so if the first try is blocked we start on that first gesture.
   const audio = document.getElementById("wedding-background-music");
+  let playing = false;
+  const GESTURES = ["click", "touchend", "pointerup", "keydown", "mousedown"];
+
+  function startMusic() {
+    if (!audio || playing) return;
+    audio.volume = 0.35;
+    const p = audio.play();
+    if (p && p.then) p.then(onPlaying).catch(() => {});
+  }
+  function onPlaying() {
+    if (playing) return;
+    playing = true;
+    GESTURES.forEach((t) => document.removeEventListener(t, startMusic, true));
+  }
+
   if (audio) {
     audio.src = W.music;
     audio.loop = true;
-    // belt and braces: if a browser ignores loop, restart the song when it ends
+    audio.preload = "auto";
+    audio.addEventListener("playing", onPlaying);
+    // if a browser ignores loop, restart the song when it ends
     audio.addEventListener("ended", () => {
       audio.currentTime = 0;
       audio.play().catch(() => {});
     });
+
+    GESTURES.forEach((t) => document.addEventListener(t, startMusic, true));
+    startMusic(); // works right away wherever the browser allows it
+    window.addEventListener("load", startMusic);
+    window.addEventListener("pageshow", startMusic);
+
+    // pause while the phone is locked / app switched, carry on when they come back
+    document.addEventListener("visibilitychange", () => {
+      if (!playing) return;
+      if (document.hidden) audio.pause();
+      else audio.play().catch(() => {});
+    });
   }
-  let playing = false;
+
+  // "open invitation" buttons, if a design has one
   $$("[data-open]").forEach((btn) =>
     btn.addEventListener("click", () => {
       document.body.classList.add("invitation-open");
       $$(".site-content").forEach((el) => el.classList.add("visible"));
-      if (audio && !playing) {
-        audio.volume = 0.35;
-        audio
-          .play()
-          .then(() => (playing = true))
-          .catch((e) => console.log("Background music could not start:", e));
-      }
+      startMusic();
     })
   );
-
-  // No intro page: browsers only allow sound after a tap, so start the music on the first one
-  if (audio && !document.querySelector("[data-open]")) {
-    const start = () => {
-      if (playing) return;
-      audio.volume = 0.35;
-      audio.play().then(() => (playing = true)).catch(() => {});
-    };
-    ["pointerdown", "keydown", "touchstart"].forEach((t) =>
-      window.addEventListener(t, start, { once: true, passive: true })
-    );
-  }
 })();
