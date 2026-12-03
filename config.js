@@ -104,4 +104,9 @@ window.WEDDING = {
   // ---- Media ----
   heroImage: "images/couple.webp", // cut-out couple illustration (transparent background)
   music: "music/wedding-music.mp3",
+
+  // ---- Visitor analytics (Firebase / Google Analytics) ----
+  // Paste the measurementId from Firebase: Project settings → General → Your apps → SDK setup (looks like "G-ABC123XYZ").
+  // Leave empty ("") to turn analytics off.
+  analyticsId: "G-12D87KM292",
 };

@@ -165,6 +165,29 @@
     })
   );
 
+  // ---------- Visitor analytics (Firebase / Google Analytics 4) ----------
+  // Page visits, device, city and language are counted automatically; taps are sent as events.
+  const track = (name, params) => {
+    if (typeof window.gtag === "function") window.gtag("event", name, Object.assign({ language: lang }, params || {}));
+  };
+  if (W.analyticsId && /^G-[A-Z0-9]+$/i.test(W.analyticsId)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", W.analyticsId, { page_title: "Wedding invitation", site_language: lang });
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(W.analyticsId);
+    document.head.appendChild(s);
+  }
+  // taps: Google Maps, calling a contact, switching language
+  $$("[data-maps]").forEach((b) => b.addEventListener("click", () => track("open_maps")));
+  document.addEventListener("click", (e) => {
+    const call = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (call) track("call_contact", { contact: (call.querySelector(".c-name") || call).textContent.trim() });
+  });
+  $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => track("switch_language", { to: lang })));
+
   // Maps
   $$("[data-maps]").forEach((b) =>
     b.addEventListener("click", () => window.open(W.mapsLink, "_blank", "noopener,noreferrer"))
