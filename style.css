@@ -653,3 +653,46 @@ h2.light span { color: var(--haldi) !important; }
 @media (max-height: 640px) {
   .welcome { justify-content: flex-start; }
 }
+
+/* ---------- RSVP button in the footer ---------- */
+.rsvp-cta-wrap { margin: 34px 0 0; }
+.rsvp-cta-note { margin: 0 0 12px; color: var(--ink2); font-size: 0.95rem; }
+.rsvp-cta {
+  display: inline-flex; align-items: center; gap: 10px; padding: 13px 34px 11px; border-radius: 999px; text-decoration: none;
+  font: 400 1.2rem "Rozha One", serif; letter-spacing: 0.03em; color: #ffe7a3;
+  background: linear-gradient(180deg, #9a2a38, var(--maroon)); border: 2px solid var(--haldi);
+  animation: w-glow 2.4s ease-in-out infinite; transition: transform 0.2s;
+}
+.rsvp-cta:hover { transform: translateY(-2px); }
+.rsvp-cta:focus-visible { outline: 3px solid var(--saffron); outline-offset: 4px; }
+
+/* ---------- RSVP page (full screen, opens at #rsvp) ---------- */
+.rsvp-page {
+  position: fixed; inset: 0; z-index: 28; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 96px 16px 48px;
+  background:
+    radial-gradient(circle, rgba(232, 135, 30, 0.08) 1.5px, transparent 2px) 0 0 / 22px 22px,
+    radial-gradient(circle at 50% 30%, #fffaf0 0%, var(--paper) 50%, var(--paper2) 100%);
+  opacity: 0; visibility: hidden; transform: translateY(24px);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+}
+.rsvp-open .rsvp-page { opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s; }
+.rsvp-open { overflow: hidden; }
+.rsvp-page > .toran { position: absolute; top: 0; left: 0; right: 0; }
+.rsvp-back {
+  position: fixed; z-index: 2; top: 92px; left: 18px; display: inline-flex; gap: 6px; align-items: center;
+  padding: 7px 16px 6px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+  color: var(--maroon); background: #fffaf0; border: 1.5px solid var(--line); box-shadow: 0 4px 12px rgba(122, 31, 43, 0.12);
+}
+.rsvp-page-inner { max-width: 560px; margin: 0 auto; }
+.rsvp-page .rsvp { margin-top: 52px; }
+.rsvp-done-back { display: none; }
+.rsvp.done .rsvp-done-back {
+  display: table; margin: 14px auto 0; padding: 10px 26px 8px; border-radius: 999px; text-decoration: none;
+  font: 400 1rem "Rozha One", serif; color: #ffe7a3; background: linear-gradient(180deg, #9a2a38, var(--maroon)); border: 1.5px solid var(--haldi);
+}
+@media (max-width: 640px) {
+  .rsvp-page { padding: 84px 10px 36px; }
+  .rsvp-back { top: 80px; left: 14px; font-size: 0.85rem; }
+  .rsvp-page .rsvp { margin-top: 56px; }
+}

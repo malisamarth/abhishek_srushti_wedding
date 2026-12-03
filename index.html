@@ -222,31 +222,11 @@
         <h2 class="ribbon" data-t="ribbon">सस्नेह निमंत्रक</h2>
         <p class="inviters"><span data-w="brideFamily"></span> <i data-t="amp">व</i> <span data-w="groomFamily"></span></p>
         <p class="contact"><span class="contact-label" data-t="contact">संपर्क</span><span id="contacts"></span></p>
-        <!-- ===== RSVP form (saved to Firebase Firestore) ===== -->
-        <form class="rsvp" id="rsvp-form" novalidate>
-          <h2 class="rsvp-title" data-t="rsvpTitle">॥ आपली उपस्थिती कळवा ॥</h2>
-          <p class="rsvp-sub" data-t="rsvpSub">आपण येणार आहात का, हे कळवल्यास आम्हाला नियोजन करणे सोपे होईल.</p>
-
-          <label class="rf"><span data-t="rsvpName">आपले नाव</span> <b>*</b>
-            <input name="name" type="text" maxlength="80" autocomplete="name" required />
-          </label>
-          <label class="rf"><span data-t="rsvpPhone">मोबाईल नंबर (ऐच्छिक)</span>
-            <input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" />
-          </label>
-
-          <fieldset class="rf rf-choice">
-            <legend data-t="rsvpComing">आपण येणार आहात का?</legend>
-            <label class="pill"><input type="radio" name="attending" value="yes" checked /><span data-t="rsvpYes">हो, नक्की येणार</span></label>
-            <label class="pill"><input type="radio" name="attending" value="no" /><span data-t="rsvpNo">येऊ शकणार नाही</span></label>
-          </fieldset>
-
-          <label class="rf"><span data-t="rsvpMsg">वधू-वरांसाठी शुभेच्छा (ऐच्छिक)</span>
-            <textarea name="message" rows="3" maxlength="500"></textarea>
-          </label>
-
-          <button class="rsvp-send" type="submit" data-t="rsvpSend">पाठवा</button>
-          <p class="rsvp-status" role="status" aria-live="polite"></p>
-        </form>
+        <!-- RSVP button: opens the form page (#rsvp) -->
+        <div class="rsvp-cta-wrap">
+          <p class="rsvp-cta-note" data-t="rsvpCtaNote">आपण येणार आहात का? कृपया कळवा.</p>
+          <a class="rsvp-cta" href="#rsvp"><span data-t="rsvpCta">उपस्थिती कळवा</span> <span aria-hidden="true">→</span></a>
+        </div>
 
         <p class="blessing">
           <svg class="diya-icon" aria-hidden="true"><use href="#diya" /></svg>
@@ -255,6 +235,39 @@
         </p>
         <div class="toran toran-bottom" data-count="23" aria-hidden="true"></div>
       </footer>
+
+      <!-- ===== RSVP page (opens over the invitation at #rsvp) ===== -->
+      <section class="rsvp-page" id="rsvp" aria-label="RSVP" aria-hidden="true">
+        <div class="toran" data-count="19" aria-hidden="true"></div>
+        <a class="rsvp-back" href="#" data-rsvp-close><span aria-hidden="true">←</span> <span data-t="rsvpBack">परत</span></a>
+        <div class="rsvp-page-inner">
+            <form class="rsvp" id="rsvp-form" novalidate>
+              <h2 class="rsvp-title" data-t="rsvpTitle">॥ आपली उपस्थिती कळवा ॥</h2>
+              <p class="rsvp-sub" data-t="rsvpSub">आपण येणार आहात का, हे कळवल्यास आम्हाला नियोजन करणे सोपे होईल.</p>
+
+              <label class="rf"><span data-t="rsvpName">आपले नाव</span> <b>*</b>
+                <input name="name" type="text" maxlength="80" autocomplete="name" required />
+              </label>
+              <label class="rf"><span data-t="rsvpPhone">मोबाईल नंबर (ऐच्छिक)</span>
+                <input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" />
+              </label>
+
+              <fieldset class="rf rf-choice">
+                <legend data-t="rsvpComing">आपण येणार आहात का?</legend>
+                <label class="pill"><input type="radio" name="attending" value="yes" checked /><span data-t="rsvpYes">हो, नक्की येणार</span></label>
+                <label class="pill"><input type="radio" name="attending" value="no" /><span data-t="rsvpNo">येऊ शकणार नाही</span></label>
+              </fieldset>
+
+              <label class="rf"><span data-t="rsvpMsg">वधू-वरांसाठी शुभेच्छा (ऐच्छिक)</span>
+                <textarea name="message" rows="3" maxlength="500"></textarea>
+              </label>
+
+              <button class="rsvp-send" type="submit" data-t="rsvpSend">पाठवा</button>
+              <p class="rsvp-status" role="status" aria-live="polite"></p>
+              <a class="rsvp-done-back" href="#" data-rsvp-close data-t="rsvpBackInvite">निमंत्रणाकडे परत जा</a>
+            </form>
+        </div>
+      </section>
     </div>
 
     <script src="config.js"></script>

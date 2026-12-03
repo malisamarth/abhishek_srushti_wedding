@@ -58,6 +58,10 @@
     rsvpNo: "Sorry, can't make it",
     rsvpMsg: "Wishes for the couple (optional)",
     rsvpSend: "Send",
+    rsvpCtaNote: "Will you be joining us? Please let us know.",
+    rsvpCta: "RSVP",
+    rsvpBack: "Back",
+    rsvpBackInvite: "Back to the invitation",
   };
   // remember the Marathi originals so we can switch back
   $$("[data-t]").forEach((el) => (el.dataset.mr = el.innerHTML));
@@ -200,6 +204,37 @@
     if (call) track("call_contact", { contact: (call.querySelector(".c-name") || call).textContent.trim() });
   });
   $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => track("switch_language", { to: lang })));
+
+  // ---------- RSVP page: shown when the address ends in #rsvp ----------
+  const rsvpPage = document.getElementById("rsvp");
+  if (rsvpPage) {
+    const syncRsvp = () => {
+      const open = location.hash === "#rsvp";
+      document.body.classList.toggle("rsvp-open", open);
+      rsvpPage.setAttribute("aria-hidden", String(!open));
+      if (open) {
+        rsvpPage.scrollTop = 0;
+        track("open_rsvp");
+      }
+    };
+    window.addEventListener("hashchange", syncRsvp);
+    syncRsvp();
+    $$("[data-rsvp-close]").forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (history.state && history.state.rsvp) history.back();
+        else { history.replaceState(null, "", location.pathname + location.search); syncRsvp(); }
+      })
+    );
+    $$('a[href="#rsvp"]').forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        history.pushState({ rsvp: true }, "", "#rsvp");
+        syncRsvp();
+      })
+    );
+    window.addEventListener("popstate", syncRsvp);
+  }
 
   // ---------- RSVP form → Firestore (REST API, no SDK needed) ----------
   const RSVP_TEXT = {

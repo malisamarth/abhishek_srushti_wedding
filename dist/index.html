@@ -668,6 +668,49 @@ h2.light span { color: var(--haldi) !important; }
 @media (max-height: 640px) {
   .welcome { justify-content: flex-start; }
 }
+
+/* ---------- RSVP button in the footer ---------- */
+.rsvp-cta-wrap { margin: 34px 0 0; }
+.rsvp-cta-note { margin: 0 0 12px; color: var(--ink2); font-size: 0.95rem; }
+.rsvp-cta {
+  display: inline-flex; align-items: center; gap: 10px; padding: 13px 34px 11px; border-radius: 999px; text-decoration: none;
+  font: 400 1.2rem "Rozha One", serif; letter-spacing: 0.03em; color: #ffe7a3;
+  background: linear-gradient(180deg, #9a2a38, var(--maroon)); border: 2px solid var(--haldi);
+  animation: w-glow 2.4s ease-in-out infinite; transition: transform 0.2s;
+}
+.rsvp-cta:hover { transform: translateY(-2px); }
+.rsvp-cta:focus-visible { outline: 3px solid var(--saffron); outline-offset: 4px; }
+
+/* ---------- RSVP page (full screen, opens at #rsvp) ---------- */
+.rsvp-page {
+  position: fixed; inset: 0; z-index: 28; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 96px 16px 48px;
+  background:
+    radial-gradient(circle, rgba(232, 135, 30, 0.08) 1.5px, transparent 2px) 0 0 / 22px 22px,
+    radial-gradient(circle at 50% 30%, #fffaf0 0%, var(--paper) 50%, var(--paper2) 100%);
+  opacity: 0; visibility: hidden; transform: translateY(24px);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+}
+.rsvp-open .rsvp-page { opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s; }
+.rsvp-open { overflow: hidden; }
+.rsvp-page > .toran { position: absolute; top: 0; left: 0; right: 0; }
+.rsvp-back {
+  position: fixed; z-index: 2; top: 92px; left: 18px; display: inline-flex; gap: 6px; align-items: center;
+  padding: 7px 16px 6px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+  color: var(--maroon); background: #fffaf0; border: 1.5px solid var(--line); box-shadow: 0 4px 12px rgba(122, 31, 43, 0.12);
+}
+.rsvp-page-inner { max-width: 560px; margin: 0 auto; }
+.rsvp-page .rsvp { margin-top: 52px; }
+.rsvp-done-back { display: none; }
+.rsvp.done .rsvp-done-back {
+  display: table; margin: 14px auto 0; padding: 10px 26px 8px; border-radius: 999px; text-decoration: none;
+  font: 400 1rem "Rozha One", serif; color: #ffe7a3; background: linear-gradient(180deg, #9a2a38, var(--maroon)); border: 1.5px solid var(--haldi);
+}
+@media (max-width: 640px) {
+  .rsvp-page { padding: 84px 10px 36px; }
+  .rsvp-back { top: 80px; left: 14px; font-size: 0.85rem; }
+  .rsvp-page .rsvp { margin-top: 56px; }
+}
 </style>
   </head>
   <body>
@@ -877,31 +920,11 @@ h2.light span { color: var(--haldi) !important; }
         <h2 class="ribbon" data-t="ribbon">सस्नेह निमंत्रक</h2>
         <p class="inviters"><span data-w="brideFamily"></span> <i data-t="amp">व</i> <span data-w="groomFamily"></span></p>
         <p class="contact"><span class="contact-label" data-t="contact">संपर्क</span><span id="contacts"></span></p>
-        <!-- ===== RSVP form (saved to Firebase Firestore) ===== -->
-        <form class="rsvp" id="rsvp-form" novalidate>
-          <h2 class="rsvp-title" data-t="rsvpTitle">॥ आपली उपस्थिती कळवा ॥</h2>
-          <p class="rsvp-sub" data-t="rsvpSub">आपण येणार आहात का, हे कळवल्यास आम्हाला नियोजन करणे सोपे होईल.</p>
-
-          <label class="rf"><span data-t="rsvpName">आपले नाव</span> <b>*</b>
-            <input name="name" type="text" maxlength="80" autocomplete="name" required />
-          </label>
-          <label class="rf"><span data-t="rsvpPhone">मोबाईल नंबर (ऐच्छिक)</span>
-            <input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" />
-          </label>
-
-          <fieldset class="rf rf-choice">
-            <legend data-t="rsvpComing">आपण येणार आहात का?</legend>
-            <label class="pill"><input type="radio" name="attending" value="yes" checked /><span data-t="rsvpYes">हो, नक्की येणार</span></label>
-            <label class="pill"><input type="radio" name="attending" value="no" /><span data-t="rsvpNo">येऊ शकणार नाही</span></label>
-          </fieldset>
-
-          <label class="rf"><span data-t="rsvpMsg">वधू-वरांसाठी शुभेच्छा (ऐच्छिक)</span>
-            <textarea name="message" rows="3" maxlength="500"></textarea>
-          </label>
-
-          <button class="rsvp-send" type="submit" data-t="rsvpSend">पाठवा</button>
-          <p class="rsvp-status" role="status" aria-live="polite"></p>
-        </form>
+        <!-- RSVP button: opens the form page (#rsvp) -->
+        <div class="rsvp-cta-wrap">
+          <p class="rsvp-cta-note" data-t="rsvpCtaNote">आपण येणार आहात का? कृपया कळवा.</p>
+          <a class="rsvp-cta" href="#rsvp"><span data-t="rsvpCta">उपस्थिती कळवा</span> <span aria-hidden="true">→</span></a>
+        </div>
 
         <p class="blessing">
           <svg class="diya-icon" aria-hidden="true"><use href="#diya" /></svg>
@@ -910,6 +933,39 @@ h2.light span { color: var(--haldi) !important; }
         </p>
         <div class="toran toran-bottom" data-count="23" aria-hidden="true"></div>
       </footer>
+
+      <!-- ===== RSVP page (opens over the invitation at #rsvp) ===== -->
+      <section class="rsvp-page" id="rsvp" aria-label="RSVP" aria-hidden="true">
+        <div class="toran" data-count="19" aria-hidden="true"></div>
+        <a class="rsvp-back" href="#" data-rsvp-close><span aria-hidden="true">←</span> <span data-t="rsvpBack">परत</span></a>
+        <div class="rsvp-page-inner">
+            <form class="rsvp" id="rsvp-form" novalidate>
+              <h2 class="rsvp-title" data-t="rsvpTitle">॥ आपली उपस्थिती कळवा ॥</h2>
+              <p class="rsvp-sub" data-t="rsvpSub">आपण येणार आहात का, हे कळवल्यास आम्हाला नियोजन करणे सोपे होईल.</p>
+
+              <label class="rf"><span data-t="rsvpName">आपले नाव</span> <b>*</b>
+                <input name="name" type="text" maxlength="80" autocomplete="name" required />
+              </label>
+              <label class="rf"><span data-t="rsvpPhone">मोबाईल नंबर (ऐच्छिक)</span>
+                <input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" />
+              </label>
+
+              <fieldset class="rf rf-choice">
+                <legend data-t="rsvpComing">आपण येणार आहात का?</legend>
+                <label class="pill"><input type="radio" name="attending" value="yes" checked /><span data-t="rsvpYes">हो, नक्की येणार</span></label>
+                <label class="pill"><input type="radio" name="attending" value="no" /><span data-t="rsvpNo">येऊ शकणार नाही</span></label>
+              </fieldset>
+
+              <label class="rf"><span data-t="rsvpMsg">वधू-वरांसाठी शुभेच्छा (ऐच्छिक)</span>
+                <textarea name="message" rows="3" maxlength="500"></textarea>
+              </label>
+
+              <button class="rsvp-send" type="submit" data-t="rsvpSend">पाठवा</button>
+              <p class="rsvp-status" role="status" aria-live="polite"></p>
+              <a class="rsvp-done-back" href="#" data-rsvp-close data-t="rsvpBackInvite">निमंत्रणाकडे परत जा</a>
+            </form>
+        </div>
+      </section>
     </div>
 
     <script>/*
@@ -1229,6 +1285,10 @@ window.EVENT_ART = {
     rsvpNo: "Sorry, can't make it",
     rsvpMsg: "Wishes for the couple (optional)",
     rsvpSend: "Send",
+    rsvpCtaNote: "Will you be joining us? Please let us know.",
+    rsvpCta: "RSVP",
+    rsvpBack: "Back",
+    rsvpBackInvite: "Back to the invitation",
   };
   // remember the Marathi originals so we can switch back
   $$("[data-t]").forEach((el) => (el.dataset.mr = el.innerHTML));
@@ -1371,6 +1431,37 @@ window.EVENT_ART = {
     if (call) track("call_contact", { contact: (call.querySelector(".c-name") || call).textContent.trim() });
   });
   $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => track("switch_language", { to: lang })));
+
+  // ---------- RSVP page: shown when the address ends in #rsvp ----------
+  const rsvpPage = document.getElementById("rsvp");
+  if (rsvpPage) {
+    const syncRsvp = () => {
+      const open = location.hash === "#rsvp";
+      document.body.classList.toggle("rsvp-open", open);
+      rsvpPage.setAttribute("aria-hidden", String(!open));
+      if (open) {
+        rsvpPage.scrollTop = 0;
+        track("open_rsvp");
+      }
+    };
+    window.addEventListener("hashchange", syncRsvp);
+    syncRsvp();
+    $$("[data-rsvp-close]").forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (history.state && history.state.rsvp) history.back();
+        else { history.replaceState(null, "", location.pathname + location.search); syncRsvp(); }
+      })
+    );
+    $$('a[href="#rsvp"]').forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        history.pushState({ rsvp: true }, "", "#rsvp");
+        syncRsvp();
+      })
+    );
+    window.addEventListener("popstate", syncRsvp);
+  }
 
   // ---------- RSVP form → Firestore (REST API, no SDK needed) ----------
   const RSVP_TEXT = {
