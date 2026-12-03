@@ -109,4 +109,8 @@ window.WEDDING = {
   // Paste the measurementId from Firebase: Project settings → General → Your apps → SDK setup (looks like "G-ABC123XYZ").
   // Leave empty ("") to turn analytics off.
   analyticsId: "G-12D87KM292",
+
+  // ---- RSVP form → Firebase Firestore (collection "rsvps") ----
+  // Answers appear in Firebase: Build → Firestore Database → rsvps. Leave projectId empty to hide the form.
+  firestoreProjectId: "abhishekwedding-16b8f",
 };

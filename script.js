@@ -45,6 +45,16 @@
     amp: "&amp;",
     contact: "Contact",
     blessing: "॥ Best Wishes ॥",
+    rsvpTitle: "॥ Kindly RSVP ॥",
+    rsvpSub: "Please let us know if you will be joining us — it helps us plan.",
+    rsvpName: "Your name",
+    rsvpPhone: "Mobile number (optional)",
+    rsvpComing: "Will you be attending?",
+    rsvpYes: "Yes, I'll be there",
+    rsvpNo: "Sorry, can't make it",
+    rsvpGuests: "How many people in total?",
+    rsvpMsg: "Wishes for the couple (optional)",
+    rsvpSend: "Send",
   };
   // remember the Marathi originals so we can switch back
   $$("[data-t]").forEach((el) => (el.dataset.mr = el.innerHTML));
@@ -187,6 +197,99 @@
     if (call) track("call_contact", { contact: (call.querySelector(".c-name") || call).textContent.trim() });
   });
   $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => track("switch_language", { to: lang })));
+
+  // ---------- RSVP form → Firestore (REST API, no SDK needed) ----------
+  const RSVP_TEXT = {
+    mr: {
+      needName: "कृपया आपले नाव लिहा.",
+      badPhone: "कृपया १० अंकी मोबाईल नंबर लिहा (किंवा रिकामा ठेवा).",
+      sending: "पाठवत आहोत…",
+      thanksYes: "धन्यवाद! आपली उपस्थिती नोंदवली आहे. आपली वाट पाहत आहोत. 🙏",
+      thanksNo: "धन्यवाद! आपल्या शुभेच्छा आमच्यापर्यंत पोहोचल्या. 🙏",
+      fail: "पाठवता आले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.",
+    },
+    en: {
+      needName: "Please enter your name.",
+      badPhone: "Please enter a 10-digit mobile number (or leave it empty).",
+      sending: "Sending…",
+      thanksYes: "Thank you! Your RSVP is saved. We look forward to seeing you. 🙏",
+      thanksNo: "Thank you! Your wishes have reached us. 🙏",
+      fail: "Could not send. Please check your internet and try again.",
+    },
+  };
+  const form = document.getElementById("rsvp-form");
+  if (form && !W.firestoreProjectId) form.remove();
+  if (form && W.firestoreProjectId) {
+    const guestsIn = form.elements.guests;
+    const guestsRow = form.querySelector(".rf-guests");
+    const status = form.querySelector(".rsvp-status");
+    const sendBtn = form.querySelector(".rsvp-send");
+    const say = (key, cls) => {
+      status.dataset.key = key;
+      status.className = "rsvp-status " + (cls || "");
+      status.textContent = RSVP_TEXT[lang][key];
+    };
+    // keep the status message in the chosen language
+    $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => {
+      if (status.dataset.key) status.textContent = RSVP_TEXT[lang][status.dataset.key];
+    }));
+
+    const clampGuests = () => {
+      const n = Math.min(20, Math.max(1, parseInt(guestsIn.value, 10) || 1));
+      guestsIn.value = n;
+      return n;
+    };
+    form.querySelectorAll("[data-step]").forEach((b) =>
+      b.addEventListener("click", () => {
+        guestsIn.value = (parseInt(guestsIn.value, 10) || 1) + Number(b.dataset.step);
+        clampGuests();
+      })
+    );
+    guestsIn.addEventListener("change", clampGuests);
+    const syncAttending = () => guestsRow.classList.toggle("off", form.elements.attending.value === "no");
+    form.querySelectorAll('input[name="attending"]').forEach((r) => r.addEventListener("change", syncAttending));
+    form.elements.phone.addEventListener("input", (e) => (e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10)));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = form.elements.name.value.trim();
+      const phone = form.elements.phone.value.trim();
+      const attending = form.elements.attending.value !== "no";
+      const message = form.elements.message.value.trim();
+      form.elements.name.classList.toggle("invalid", !name);
+      form.elements.phone.classList.toggle("invalid", !!phone && phone.length !== 10);
+      if (!name) { say("needName", "err"); form.elements.name.focus(); return; }
+      if (phone && phone.length !== 10) { say("badPhone", "err"); form.elements.phone.focus(); return; }
+
+      sendBtn.disabled = true;
+      say("sending");
+      const url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(W.firestoreProjectId) +
+        "/databases/(default)/documents/rsvps";
+      const body = {
+        fields: {
+          name: { stringValue: name.slice(0, 80) },
+          phone: { stringValue: phone },
+          attending: { booleanValue: attending },
+          guests: { integerValue: String(attending ? clampGuests() : 0) },
+          message: { stringValue: message.slice(0, 500) },
+          lang: { stringValue: lang },
+          createdAt: { timestampValue: new Date().toISOString() },
+        },
+      };
+      try {
+        const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        say(attending ? "thanksYes" : "thanksNo", "ok");
+        form.classList.add("done");
+        track("rsvp_submit", { attending: attending ? "yes" : "no", guests: attending ? clampGuests() : 0 });
+      } catch (err) {
+        console.warn("RSVP failed:", err);
+        say("fail", "err");
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+  }
 
   // Maps
   $$("[data-maps]").forEach((b) =>
