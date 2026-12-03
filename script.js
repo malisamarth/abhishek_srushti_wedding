@@ -52,7 +52,6 @@
     rsvpComing: "Will you be attending?",
     rsvpYes: "Yes, I'll be there",
     rsvpNo: "Sorry, can't make it",
-    rsvpGuests: "How many people in total?",
     rsvpMsg: "Wishes for the couple (optional)",
     rsvpSend: "Send",
   };
@@ -220,8 +219,6 @@
   const form = document.getElementById("rsvp-form");
   if (form && !W.firestoreProjectId) form.remove();
   if (form && W.firestoreProjectId) {
-    const guestsIn = form.elements.guests;
-    const guestsRow = form.querySelector(".rf-guests");
     const status = form.querySelector(".rsvp-status");
     const sendBtn = form.querySelector(".rsvp-send");
     const say = (key, cls) => {
@@ -234,20 +231,6 @@
       if (status.dataset.key) status.textContent = RSVP_TEXT[lang][status.dataset.key];
     }));
 
-    const clampGuests = () => {
-      const n = Math.min(20, Math.max(1, parseInt(guestsIn.value, 10) || 1));
-      guestsIn.value = n;
-      return n;
-    };
-    form.querySelectorAll("[data-step]").forEach((b) =>
-      b.addEventListener("click", () => {
-        guestsIn.value = (parseInt(guestsIn.value, 10) || 1) + Number(b.dataset.step);
-        clampGuests();
-      })
-    );
-    guestsIn.addEventListener("change", clampGuests);
-    const syncAttending = () => guestsRow.classList.toggle("off", form.elements.attending.value === "no");
-    form.querySelectorAll('input[name="attending"]').forEach((r) => r.addEventListener("change", syncAttending));
     form.elements.phone.addEventListener("input", (e) => (e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10)));
 
     form.addEventListener("submit", async (e) => {
@@ -270,7 +253,7 @@
           name: { stringValue: name.slice(0, 80) },
           phone: { stringValue: phone },
           attending: { booleanValue: attending },
-          guests: { integerValue: String(attending ? clampGuests() : 0) },
+          guests: { integerValue: attending ? "1" : "0" }, // kept so the published Firestore rules still accept it
           message: { stringValue: message.slice(0, 500) },
           lang: { stringValue: lang },
           createdAt: { timestampValue: new Date().toISOString() },
@@ -281,7 +264,7 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         say(attending ? "thanksYes" : "thanksNo", "ok");
         form.classList.add("done");
-        track("rsvp_submit", { attending: attending ? "yes" : "no", guests: attending ? clampGuests() : 0 });
+        track("rsvp_submit", { attending: attending ? "yes" : "no" });
       } catch (err) {
         console.warn("RSVP failed:", err);
         say("fail", "err");

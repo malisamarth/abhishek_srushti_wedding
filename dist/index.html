@@ -815,15 +815,6 @@ h2.light span { color: var(--haldi) !important; }
             <label class="pill"><input type="radio" name="attending" value="no" /><span data-t="rsvpNo">येऊ शकणार नाही</span></label>
           </fieldset>
 
-          <div class="rf rf-guests">
-            <span data-t="rsvpGuests">एकूण किती जण येणार?</span>
-            <div class="stepper">
-              <button type="button" data-step="-1" aria-label="-">−</button>
-              <input name="guests" type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="guests" />
-              <button type="button" data-step="1" aria-label="+">+</button>
-            </div>
-          </div>
-
           <label class="rf"><span data-t="rsvpMsg">वधू-वरांसाठी शुभेच्छा (ऐच्छिक)</span>
             <textarea name="message" rows="3" maxlength="500"></textarea>
           </label>
@@ -1151,7 +1142,6 @@ window.EVENT_ART = {
     rsvpComing: "Will you be attending?",
     rsvpYes: "Yes, I'll be there",
     rsvpNo: "Sorry, can't make it",
-    rsvpGuests: "How many people in total?",
     rsvpMsg: "Wishes for the couple (optional)",
     rsvpSend: "Send",
   };
@@ -1319,8 +1309,6 @@ window.EVENT_ART = {
   const form = document.getElementById("rsvp-form");
   if (form && !W.firestoreProjectId) form.remove();
   if (form && W.firestoreProjectId) {
-    const guestsIn = form.elements.guests;
-    const guestsRow = form.querySelector(".rf-guests");
     const status = form.querySelector(".rsvp-status");
     const sendBtn = form.querySelector(".rsvp-send");
     const say = (key, cls) => {
@@ -1333,20 +1321,6 @@ window.EVENT_ART = {
       if (status.dataset.key) status.textContent = RSVP_TEXT[lang][status.dataset.key];
     }));
 
-    const clampGuests = () => {
-      const n = Math.min(20, Math.max(1, parseInt(guestsIn.value, 10) || 1));
-      guestsIn.value = n;
-      return n;
-    };
-    form.querySelectorAll("[data-step]").forEach((b) =>
-      b.addEventListener("click", () => {
-        guestsIn.value = (parseInt(guestsIn.value, 10) || 1) + Number(b.dataset.step);
-        clampGuests();
-      })
-    );
-    guestsIn.addEventListener("change", clampGuests);
-    const syncAttending = () => guestsRow.classList.toggle("off", form.elements.attending.value === "no");
-    form.querySelectorAll('input[name="attending"]').forEach((r) => r.addEventListener("change", syncAttending));
     form.elements.phone.addEventListener("input", (e) => (e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10)));
 
     form.addEventListener("submit", async (e) => {
@@ -1369,7 +1343,7 @@ window.EVENT_ART = {
           name: { stringValue: name.slice(0, 80) },
           phone: { stringValue: phone },
           attending: { booleanValue: attending },
-          guests: { integerValue: String(attending ? clampGuests() : 0) },
+          guests: { integerValue: attending ? "1" : "0" }, // kept so the published Firestore rules still accept it
           message: { stringValue: message.slice(0, 500) },
           lang: { stringValue: lang },
           createdAt: { timestampValue: new Date().toISOString() },
@@ -1380,7 +1354,7 @@ window.EVENT_ART = {
         if (!res.ok) throw new Error("HTTP " + res.status);
         say(attending ? "thanksYes" : "thanksNo", "ok");
         form.classList.add("done");
-        track("rsvp_submit", { attending: attending ? "yes" : "no", guests: attending ? clampGuests() : 0 });
+        track("rsvp_submit", { attending: attending ? "yes" : "no" });
       } catch (err) {
         console.warn("RSVP failed:", err);
         say("fail", "err");
