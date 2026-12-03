@@ -45,6 +45,10 @@
     amp: "&amp;",
     contact: "Contact",
     blessing: "॥ Best Wishes ॥",
+    wTitle: "Wedding Invitation",
+    wAmp: "&amp;",
+    wOpen: "Open Invitation",
+    wHint: "👆 Tap to open the invitation",
     rsvpTitle: "॥ Kindly RSVP ॥",
     rsvpSub: "Please let us know if you will be joining us — it helps us plan.",
     rsvpName: "Your name",
@@ -363,7 +367,9 @@
     btn.addEventListener("click", () => {
       document.body.classList.add("invitation-open");
       $$(".site-content").forEach((el) => el.classList.add("visible"));
+      window.scrollTo(0, 0);
       startMusic();
+      track("open_invitation");
     })
   );
 })();

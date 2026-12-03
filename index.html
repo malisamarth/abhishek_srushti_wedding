@@ -15,12 +15,41 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="invitation-open">
+  <body>
     <audio id="wedding-background-music" loop preload="metadata"></audio>
 
     <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">English</button>
 
-    <div class="site-content visible">
+    <!-- ===== Welcome card (tap to open; this tap also starts the music) ===== -->
+    <section class="welcome" aria-label="निमंत्रण">
+      <div class="toran" data-count="19" aria-hidden="true"></div>
+      <div class="patrika w-patrika">
+        <div class="kalash-medallion w-om" aria-hidden="true">ॐ</div>
+        <div class="card">
+          <div class="card-deco" aria-hidden="true">
+            <svg class="mandala-bg"><use href="#mandala" /></svg>
+            <svg class="mandala-corner tl"><use href="#mandala" /></svg>
+            <svg class="mandala-corner tr"><use href="#mandala" /></svg>
+            <svg class="mandala-corner bl"><use href="#mandala" /></svg>
+            <svg class="mandala-corner br"><use href="#mandala" /></svg>
+            <span class="bell-hang left"><svg><use href="#bell" /></svg></span>
+            <span class="bell-hang right"><svg><use href="#bell" /></svg></span>
+          </div>
+          <div class="w-body">
+            <p class="w-ganesh"><span lang="hi">॥ श्री गणेशाय नमः ॥</span></p>
+            <p class="w-title" data-t="wTitle">शुभविवाह</p>
+            <div class="paisley-rule" aria-hidden="true"><i></i><b>❁</b><i></i></div>
+            <p class="w-names"><span data-w="brideShortName"></span> <i data-t="wAmp">आणि</i> <span data-w="groomShortName"></span></p>
+            <p class="w-date" data-w="dateLabel"></p>
+            <p class="w-venue" data-w="venue"></p>
+            <button class="w-open" type="button" data-open><span data-t="wOpen">निमंत्रण उघडा</span></button>
+            <p class="w-hint" data-t="wHint">👆 निमंत्रण उघडण्यासाठी टॅप करा</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="site-content">
       <!-- Fixed decorative frame around the whole page -->
       <div class="site-frame" aria-hidden="true">
         <svg class="frame-mandala tl"><use href="#mandala" /></svg>
