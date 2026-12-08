@@ -140,30 +140,42 @@
     }
 
     // Contacts: each is "9876543210" or { name: "...", number: "9876543210" }
+    const contactLink = (shownName, number) => {
+      const a = document.createElement("a");
+      a.href = "tel:+91" + number;
+      if (shownName) {
+        const n = document.createElement("span");
+        n.className = "c-name";
+        n.textContent = shownName;
+        const sep = document.createElement("span");
+        sep.className = "c-sep";
+        sep.textContent = " – ";
+        a.append(n, sep);
+      }
+      const num = document.createElement("span");
+      num.className = "c-num";
+      num.textContent = digits(number);
+      a.appendChild(num);
+      return a;
+    };
     if (contactsEl) {
       contactsEl.textContent = "";
       W.contacts.forEach((c, i) => {
         const { name, number } = typeof c === "string" ? { number: c } : c;
         const shownName = en && D.contactNames ? D.contactNames[i] || name : name;
         if (i) contactsEl.append(" / ");
-        const a = document.createElement("a");
-        a.href = "tel:+91" + number;
-        if (shownName) {
-          const n = document.createElement("span");
-          n.className = "c-name";
-          n.textContent = shownName;
-          const sep = document.createElement("span");
-          sep.className = "c-sep";
-          sep.textContent = " – ";
-          a.append(n, sep);
-        }
-        const num = document.createElement("span");
-        num.className = "c-num";
-        num.textContent = digits(number);
-        a.appendChild(num);
-        contactsEl.appendChild(a);
+        contactsEl.appendChild(contactLink(shownName, number));
       });
     }
+    // प्रमुख निमंत्रक: its own line under the contacts
+    const miEl = document.getElementById("main-inviter");
+    const miTitle = document.getElementById("main-inviter-title");
+    if (miEl && W.mainInviter && W.mainInviter.number) {
+      const mi = Object.assign({}, W.mainInviter, (en && W.en && W.en.mainInviter) || {});
+      miTitle.textContent = mi.title || "";
+      miEl.textContent = "";
+      miEl.appendChild(contactLink(mi.name, W.mainInviter.number));
+    } else if (miEl) miEl.parentElement.remove();
     if (window.__weddingTick) window.__weddingTick();
   }
 
