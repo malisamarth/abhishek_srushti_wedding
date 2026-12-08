@@ -63,7 +63,7 @@ window.WEDDING = {
     { name: "रविंद्र वाघ", number: "9423393812" },
   ], // shown in Marathi digits, tap to call
   // shown on its own line below the contacts
-  mainInviter: { title: "प्रमुख निमंत्रक", name: "कल्पेश वाघ", number: "8830876755" },
+  mainInviter: { title: "संपर्क", name: "कल्पेश वाघ", number: "8830876755" },
 
   // ---- English version (the "English" button at the top swaps to these) ----
   en: {
@@ -101,7 +101,7 @@ window.WEDDING = {
     gate: "GATE NO. 5",
     address: "Near Dhule Airport, Gondur, Dhule.",
     contactNames: ["Mahesh Jagtap", "Ravindra Wagh"],
-    mainInviter: { title: "Chief Host", name: "Kalpesh Wagh" },
+    mainInviter: { title: "Contact", name: "Kalpesh Wagh" },
   },
 
   // ---- Media ----

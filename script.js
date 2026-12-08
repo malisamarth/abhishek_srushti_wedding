@@ -43,7 +43,7 @@
     thanks: '<span aria-hidden="true">✿</span> Your presence is the most precious gift to us <span aria-hidden="true">✿</span>',
     ribbon: "Cordially Invited By",
     amp: "&amp;",
-    contact: "Contact",
+    contact: "Hosts",
     blessing: "॥ Best Wishes ॥",
     wTitle: "Wedding Invitation",
     wAmp: "&amp;",
